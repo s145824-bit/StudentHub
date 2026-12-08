@@ -42,19 +42,16 @@
 
     <div class="container bg-warning needs-validation mx-auto m-4 p-4" novalidate>
 
-        <form action="mailto:s141164@student.squ.edu.om"
-              method="post"
-              enctype="text/plain">
+        <form id="contactForm" action="process_contact.php" method="post" onsubmit="return validateContactForm()" novalidate="novalidate">
 
             <div class="mb-3">
                 <label for="name" class="form-label"><span class="required"> Name:</span></label>
                 <input type="text"
-                       class="form-control"
-                       id="name"
-                       name="name"
-                       required>
-                <div class="invalid-feedback">
-                    Please enter your name!
+                    class="form-control"
+                    id="name"
+                    name="name" />
+                <div id="nameError" class="invalid-feedback">
+                    Please enter a valid name (letters and spaces only, at least 3 characters).
                 </div>
                 <div class="valid-feedback">
                     Looks good!
@@ -64,12 +61,11 @@
             <div class="mb-3">
                 <label for="email" class="form-label"><span class="required"> Email:</span></label>
                 <input type="email"
-                       class="form-control"
-                       id="email"
-                       name="email"
-                       required>
-                <div class="invalid-feedback">
-                    Please enter your email!
+                    class="form-control"
+                    id="email"
+                    name="email" />
+                <div id="emailError" class="invalid-feedback">
+                    Please enter a valid email address!
                 </div>
                 <div class="valid-feedback">
                     Looks good!
@@ -79,12 +75,11 @@
             <div class="mb-3">
                 <label for="message" class="form-label"><span class="required"> Message:</span></label>
                 <textarea class="form-control"
-                          id="message"
-                          name="message"
-                          rows="4"
-                          required></textarea>
-                <div class="invalid-feedback">
-                    Please enter your message!
+                        id="message"
+                        name="message"
+                        rows="4"></textarea>
+                <div id="messageError" class="invalid-feedback">
+                    Please enter a message (at least 10 characters)!
                 </div>
                 <div class="valid-feedback">
                     Looks good!
@@ -101,7 +96,81 @@
 
     <hr>
 
-   
+<script type="text/javascript">
+//<![CDATA[
+
+function validateContactForm() {
+    let isValid = true;
+
+    let nameInput = document.getElementById("name");
+    let emailInput = document.getElementById("email");
+    let messageInput = document.getElementById("message");
+
+    let nameError = document.getElementById("nameError");
+    let emailError = document.getElementById("emailError");
+    let messageError = document.getElementById("messageError");
+
+    // Reset previous validation classes
+    let inputs = [nameInput, emailInput, messageInput];
+    for (let i = 0; i < inputs.length; i++) {
+        inputs[i].classList.remove("is-invalid", "is-valid");
+    }
+
+    // 1. Required + Regex + Length Check for Name
+    let nameVal = nameInput.value.trim();
+    let namePattern = /^[a-zA-Z\s]{3,50}$/;
+    if (nameVal === "") {
+        nameError.innerHTML = "Name is required!";
+        nameInput.classList.add("is-invalid");
+        isValid = false;
+    } else if (!namePattern.test(nameVal)) {
+        nameError.innerHTML = "Name must be 3–50 letters only (no numbers or symbols).";
+        nameInput.classList.add("is-invalid");
+        isValid = false;
+    } else {
+        nameInput.classList.add("is-valid");
+    }
+
+    // 2. Required + Regex Check for Email
+    let emailVal = emailInput.value.trim();
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (emailVal === "") {
+        emailError.innerHTML = "Email is required!";
+        emailInput.classList.add("is-invalid");
+        isValid = false;
+    } else if (!emailPattern.test(emailVal)) {
+        emailError.innerHTML = "Please enter a valid email address (e.g., name@domain.com).";
+        emailInput.classList.add("is-invalid");
+        isValid = false;
+    } else {
+        emailInput.classList.add("is-valid");
+    }
+
+    // 3. Required + Length + Logical Check for Message
+    let msgVal = messageInput.value.trim();
+    if (msgVal === "") {
+        messageError.innerHTML = "Message cannot be empty!";
+        messageInput.classList.add("is-invalid");
+        isValid = false;
+    } else if (msgVal.length < 10) {
+        messageError.innerHTML = "Message must be at least 10 characters long.";
+        messageInput.classList.add("is-invalid");
+        isValid = false;
+    } else if (msgVal.toLowerCase() === nameVal.toLowerCase()) {
+        // Logical check: message shouldn't just repeat the sender's name
+        messageError.innerHTML = "Message cannot be identical to your name.";
+        messageInput.classList.add("is-invalid");
+        isValid = false;
+    } else {
+        messageInput.classList.add("is-valid");
+    }
+
+    return isValid;
+}
+
+
+//]]>
+</script>
 </body>
 
 <footer class="container-fluid bg-secondary text-white text-center py-3 fw-bold">
