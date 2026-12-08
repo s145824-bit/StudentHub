@@ -76,56 +76,49 @@
 
 
         
-        <form action="https://httpbin.org/get" method="get">
+        <form id="courseForm" action="https://httpbin.org/get" method="get" onsubmit="return validateCourseForm()" onreset="resetCourseErrors()" novalidate="novalidate">
 
 
 
-            <p>
-                Course Code:
-                <input type="text" name="course_code" class="form-control" id="CC" required>
-                <div class="invalid-feedback">
-                    Please provide a valid course code.
+            <div class="mb-3">
+                <label for="CC" class="form-label">Course Code:</label>
+                <input type="text" name="course_code" class="form-control" id="CC" placeholder="COMP3700" />
+                <div id="ccError" class="invalid-feedback">
+                    Please provide a valid course code (e.g., COMP3700).
                 </div>
-            </p>
+            </div>
 
-
-
-
-            <p>
-                Credit Hours:
-                <input type="number" name="credit_hours" class="form-control" id="CH" required >
-                <div class="invalid-feedback">
-                    Please provide a valid number of credit hours.
+            <div class="mb-3">
+                <label for="CH" class="form-label">Credit Hours:</label>
+                <input type="text" name="credit_hours" class="form-control" id="CH" placeholder="3" />
+                <div id="chError" class="invalid-feedback">
+                    Please provide valid credit hours (1 to 6).
                 </div>
-            </p>
+            </div>
 
-
-
-
-
-            <p>
-                Grade:
-                <select name="grade">
-                    <option>A</option>
-                    <option>A-</option>
-                    <option>B+</option>
-                    <option>B</option>
-                    <option>B-</option>
-                    <option>C+</option>
-                    <option>C</option>
-                    <option>C-</option>
-                    <option>D+</option>
-                    <option>D</option>
-                    <option>F</option>
+            <div class="mb-3">
+                <label for="grade" class="form-label">Grade:</label>
+                <select name="grade" id="grade" class="form-select">
+                    <option value="">Choose a grade...</option>
+                    <option value="A">A</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B">B</option>
+                    <option value="B-">B-</option>
+                    <option value="C+">C+</option>
+                    <option value="C">C</option>
+                    <option value="C-">C-</option>
+                    <option value="D+">D+</option>
+                    <option value="D">D</option>
+                    <option value="F">F</option>
                 </select>
-            </p>
+                <div id="gradeError" class="invalid-feedback">
+                    Please select a grade.
+                </div>
+            </div>
 
-
-
-
-
-            <input type="submit" value="Submit">
-            <input type="reset" value="Reset">
+            <input type="submit" class="btn btn-info" value="Submit" />
+            <input type="reset" class="btn btn-secondary" value="Reset" />
 
         </form>
 
@@ -137,6 +130,78 @@
 
 
 
+<script type="text/javascript">
+//<![CDATA[
+
+function validateCourseForm() {
+    let isValid = true;
+
+    let ccInput = document.getElementById("CC");
+    let chInput = document.getElementById("CH");
+    let gradeInput = document.getElementById("grade");
+
+    let ccError = document.getElementById("ccError");
+    let chError = document.getElementById("chError");
+    let gradeError = document.getElementById("gradeError");
+
+    // Reset previous classes
+    ccInput.classList.remove("is-invalid");
+    chInput.classList.remove("is-invalid");
+    gradeInput.classList.remove("is-invalid");
+
+    // 1. Required + Regex Check for Course Code (3-5 letters + 4 digits)
+    let ccVal = ccInput.value.trim().toUpperCase();
+    let ccPattern = /^[A-Z]{3,5}[0-9]{4}$/;
+    if (ccVal === "") {
+        ccError.innerHTML = "Course code is required.";
+        ccInput.classList.add("is-invalid");
+        isValid = false;
+    } else if (!ccPattern.test(ccVal)) {
+        ccError.innerHTML = "Use 3–5 letters followed by 4 digits (e.g., COMP3700).";
+        ccInput.classList.add("is-invalid");
+        isValid = false;
+    }
+
+    // 2. Required + Regex + Range Check for Credit Hours (1 to 6)
+    let chVal = chInput.value.trim();
+    let chPattern = /^[1-6]$/;
+    let numericCH = parseInt(chVal, 10);
+    if (chVal === "") {
+        chError.innerHTML = "Credit hours are required.";
+        chInput.classList.add("is-invalid");
+        isValid = false;
+    } else if (!chPattern.test(chVal) || numericCH < 1 || numericCH > 6) {
+        chError.innerHTML = "Credit hours must be a whole number between 1 and 6.";
+        chInput.classList.add("is-invalid");
+        isValid = false;
+    }
+
+    // 3. Required Check for Grade
+    if (gradeInput.value === "") {
+        gradeError.innerHTML = "Please select a grade.";
+        gradeInput.classList.add("is-invalid");
+        isValid = false;
+    }
+
+    // 4. Logical Validation: Course number cannot be 0000
+    if (isValid && ccVal.endsWith("0000")) {
+        ccError.innerHTML = "Course number 0000 is not a valid university course.";
+        ccInput.classList.add("is-invalid");
+        isValid = false;
+    }
+
+    // Submits to httpbin.org only if isValid is true; blocks submission if false
+    return isValid;
+}
+
+function resetCourseErrors() {
+    document.getElementById("CC").classList.remove("is-invalid");
+    document.getElementById("CH").classList.remove("is-invalid");
+    document.getElementById("grade").classList.remove("is-invalid");
+}
+
+//]]>
+</script>
 
     
 
@@ -145,4 +210,5 @@
 <footer class="container-fluid bg-secondary text-white text-center py-3 fw-bold">
     <p>Student Hub 2026 - Sultan Qaboos University</p>
 </footer>
+
 </html>
