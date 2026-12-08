@@ -41,29 +41,32 @@
         <p class="fw-bold fs-4">Calculate your event budget by entering your item details below.</p>
 
 
-        <form id="budgetForm" onsubmit="return calculateBudget()" onreset="resetBudget()">
-            <hr>
-            <p>
-            Item Name: <input type="text" name="itemName" required>
-            </p>
-            <p>
-                Item cost: <input type="number" name="itemCost" step="0.01" required>
-            </p>
-            <p>
-                Item Quantity: <input type="number" name="itemQuantity" required>
-            </p>
-            <hr>
+    <form id="budgetForm" onsubmit="return validateAndCalculate()" onreset="resetBudget()">
+    <hr />
+    <p>
+        Item Name: <input type="text" name="itemName" />
+        <span class="error-msg text-danger"></span>
+    </p>
+    <p>
+        Item Cost: <input type="text" name="itemCost" />
+        <span class="error-msg text-danger"></span>
+    </p>
+    <p>
+        Item Quantity: <input type="text" name="itemQuantity" />
+        <span class="error-msg text-danger"></span>
+    </p>
+    <hr />
 
-        <div id="AddItem"></div>
+    <div id="AddItem"></div>
 
-        <p>
-            <input type="checkbox" name="student" value="yes"> Student? (20% Discount)
-        </p>
+    <p>
+        <input type="checkbox" name="student" id="student" value="yes" /> Student? (20% Discount)
+    </p>
 
-        <input class="btn btn-info mx-auto" type="submit" value="Submit">
-        <input class="btn btn-secondary mx-auto" type="reset" value="Reset">
-        <input class="btn btn-info  mx-auto" type="button" value="Add Item" onclick="AddItem()">
-        <input class="btn btn-secondary  mx-auto" type="button" value="Remove All Items" onclick="RemoveAllItems()">
+    <input class="btn btn-info mx-auto" type="submit" value="Submit" />
+    <input class="btn btn-secondary mx-auto" type="reset" value="Reset" />
+    <input class="btn btn-info mx-auto" type="button" value="Add Item" onclick="AddItem()" />
+    <input class="btn btn-secondary mx-auto" type="button" value="Remove All Items" onclick="RemoveAllItems()" />
     </form>
 
     <h3 id="totalBudget">Total Budget: 0.00 OMR</h3>
