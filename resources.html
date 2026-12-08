@@ -58,44 +58,51 @@
 
 
 
-    <form action="https://httpbin.org/get" method="get">
+    <form id="resourceForm" action="https://httpbin.org/get" method="get" onsubmit="return validateResourceForm()" onreset="resetResourceErrors()" novalidate="novalidate">
 
         <p>
             <span>Student ID:</span>
-            <input type="text" name="uploader_id" required>
+            <input type="text" id="uploader_id" name="uploader_id" placeholder="e.g. s141164" />
+            <span id="err_uploader_id" class="text-danger"></span>
         </p>
 
         <p>
-           <span>Resource Title:</span>
-            <input type="text" name="resource_title" required>
+            <span>Resource Title:</span>
+            <input type="text" id="resource_title" name="resource_title" />
+            <span id="err_resource_title" class="text-danger"></span>
         </p>
 
         <p>
-           <span>Author / Instructor Name:</span>
-            <input type="text" name="author_instructor" required>
+            <span>Author / Instructor Name:</span>
+            <input type="text" id="author_instructor" name="author_instructor" />
+            <span id="err_author_instructor" class="text-danger"></span>
         </p>
 
         <p>
             <span>Course Code:</span>
             <input type="text"
-                   name="course_code"
-                   placeholder="e.g. COMP3700"
-                   required>
+                id="resource_course_code"
+                name="course_code"
+                placeholder="e.g. COMP3700" />
+            <span id="err_course_code" class="text-danger"></span>
         </p>
 
         <p>
             <span>File Format:</span>
-            <select name="file_format" required>
+            <select id="file_format" name="file_format">
+                <option value="">Select Format...</option>
                 <option value="PDF">PDF</option>
                 <option value="Notes">Handwritten Notes</option>
                 <option value="Book">Physical Book</option>
             </select>
+            <span id="err_file_format" class="text-danger"></span>
         </p>
 
-        <input type="submit" value="Upload Resource">
-        <input type="reset" value="Reset">
+        <input type="submit" value="Upload Resource" />
+        <input type="reset" value="Reset" />
 
     </form>
+
 
     <hr>
 
@@ -145,6 +152,88 @@
 
 
 
+    <script type="text/javascript">
+    //<![CDATA[
+
+    function validateResourceForm() {
+        let isValid = true;
+
+        // Grab input values
+        let studentId = document.getElementById("uploader_id").value.trim();
+        let title = document.getElementById("resource_title").value.trim();
+        let author = document.getElementById("author_instructor").value.trim();
+        let courseCode = document.getElementById("resource_course_code").value.trim().toUpperCase();
+        let format = document.getElementById("file_format").value;
+
+        // Clear previous error messages
+        document.getElementById("err_uploader_id").innerHTML = "";
+        document.getElementById("err_resource_title").innerHTML = "";
+        document.getElementById("err_author_instructor").innerHTML = "";
+        document.getElementById("err_course_code").innerHTML = "";
+        document.getElementById("err_file_format").innerHTML = "";
+
+        // 1. Required + Regex Check for SQU Student ID (e.g., s141164)
+        let idPattern = /^s[0-9]{5,7}$/i;
+        if (studentId === "") {
+            document.getElementById("err_uploader_id").innerHTML = " Student ID is required.";
+            isValid = false;
+        } else if (!idPattern.test(studentId)) {
+            document.getElementById("err_uploader_id").innerHTML = " Enter a valid SQU ID (e.g., s141164).";
+            isValid = false;
+        }
+
+        // 2. Required + Length Check for Resource Title (3-80 characters)
+        if (title === "") {
+            document.getElementById("err_resource_title").innerHTML = " Resource title is required.";
+            isValid = false;
+        } else if (title.length < 3 || title.length > 80) {
+            document.getElementById("err_resource_title").innerHTML = " Title must be between 3 and 80 characters.";
+            isValid = false;
+        }
+
+        // 3. Required + Regex Check for Author / Instructor Name
+        let authorPattern = /^[a-zA-Z.\s]{3,50}$/;
+        if (author === "") {
+            document.getElementById("err_author_instructor").innerHTML = " Author or instructor name is required.";
+            isValid = false;
+        } else if (!authorPattern.test(author)) {
+            document.getElementById("err_author_instructor").innerHTML = " Use letters, spaces, or periods only (3–50 chars).";
+            isValid = false;
+        }
+
+        // 4. Required + Regex Check for Course Code (3-5 letters + 4 digits)
+        let codePattern = /^[A-Z]{3,5}[0-9]{4}$/;
+        if (courseCode === "") {
+            document.getElementById("err_course_code").innerHTML = " Course code is required.";
+            isValid = false;
+        } else if (!codePattern.test(courseCode)) {
+            document.getElementById("err_course_code").innerHTML = " Use 3–5 letters followed by 4 digits (e.g., COMP3700).";
+            isValid = false;
+        }
+
+        // 5. Required + Logical Check for File Format
+        if (format === "") {
+            document.getElementById("err_file_format").innerHTML = " Please choose a file format.";
+            isValid = false;
+        } else if (format === "Book" && title.toLowerCase().includes("pdf")) {
+            // Logical check: Physical Book format shouldn't have "PDF" in its title
+            document.getElementById("err_file_format").innerHTML = " Physical Book cannot be labeled as a PDF in the title.";
+            isValid = false;
+        }
+
+        return isValid;
+    }
+
+    function resetResourceErrors() {
+        document.getElementById("err_uploader_id").innerHTML = "";
+        document.getElementById("err_resource_title").innerHTML = "";
+        document.getElementById("err_author_instructor").innerHTML = "";
+        document.getElementById("err_course_code").innerHTML = "";
+        document.getElementById("err_file_format").innerHTML = "";
+    }
+
+    //]]>
+    </script>
 
 
 
