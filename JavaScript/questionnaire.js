@@ -20,7 +20,7 @@ function validateFeedback() {
 
 
 
-    
+
     // Email: use the SQU student email
     if (!/^[A-Za-z0-9._%+-]+@student\.squ\.edu\.om$/.test(email.value)) {
         alert("Enter a valid SQU student email.");
@@ -47,9 +47,8 @@ function validateFeedback() {
 
 
 
-    
 
-    // Display a thanks message
-    document.getElementById("feedbackSuccess").className = "alert alert-success mt-3";
-    return false;
+
+    // Submit the form to PHP
+    return true;
 }
