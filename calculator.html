@@ -9,6 +9,11 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 
+
+
+
+
+    
 <body>
 
     <div class="container-fluid bg-secondary">
@@ -20,6 +25,12 @@
         </h1>
 
     </div>
+
+
+
+
+
+    
     
     <div class="text-center">
         <hr>
@@ -28,31 +39,37 @@
         <a class="navbar-text" href="gpa.html">GPA Calculator</a> |
         <a class="navbar-text" href="schedule.html">Schedule</a> |
         <a class="navbar-text" href="resources.html">Resources</a> |
-        <a class="navbar-text" href="professors.html">Professors</a> |
-        <a class="navbar-text" href="events.html">Events</a> |
+        <a class="navbar-text" href="professors.php">Professors</a> |
+        <a class="navbar-text" href="events.php">Events</a> |
         <a class="navbar-text" href="about.html">About Us</a> |
         <a class="navbar-text" href="contact.html">Contact Us</a>
 
         <hr>
     </div>
+
+
+
+
+
+
     
     <div class="container bg-warning novalidate mx-auto m-4 p-4" novalidate>
         <h2 class="fw-bold fs-1">Event Budget Calculator</h2>
         <p class="fw-bold fs-4">Calculate your event budget by entering your item details below.</p>
 
 
-    <form id="budgetForm" onsubmit="return validateAndCalculate()" onreset="resetBudget()">
+    <form id="budgetForm" action="process_budget.php" method="post" onsubmit="return validateAndCalculate()" onreset="resetBudget()">
     <hr />
     <p>
-        Item Name: <input type="text" name="itemName" />
+        Item Name: <input type="text" name="itemName[]" />
         <span class="error-msg text-danger"></span>
     </p>
     <p>
-        Item Cost: <input type="text" name="itemCost" />
+        Item Cost: <input type="text" name="itemCost[]" />
         <span class="error-msg text-danger"></span>
     </p>
     <p>
-        Item Quantity: <input type="text" name="itemQuantity" />
+        Item Quantity: <input type="text" name="itemQuantity[]" />
         <span class="error-msg text-danger"></span>
     </p>
     <hr />
@@ -71,10 +88,20 @@
 
     <h3 id="totalBudget">Total Budget: 0.00 OMR</h3>
 
+    </div>
 
-        <script src="JavaScript/budget.js"></script>
+    <script src="JavaScript/budget.js"></script>
+
 </body>
 
+
+
+
+
+
+
+
+    
 <footer class="container-fluid bg-secondary text-white text-center py-3 fw-bold">
     <p>Student Hub 2026 - Sultan Qaboos University</p>
 </footer>
