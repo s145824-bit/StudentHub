@@ -1,6 +1,7 @@
 <?php
 include("db.php");
 
+$names = $_POST["itemName"];
 $costs = $_POST["itemCost"];
 $quantities = $_POST["itemQuantity"];
 
@@ -11,8 +12,18 @@ $student = "No";
 
 
 
-// Calculate total budget
+// Validate items and calculate total
 for ($i = 0; $i < count($costs); $i++) {
+
+    if (trim($names[$i]) == "" ||
+        !is_numeric($costs[$i]) ||
+        $costs[$i] <= 0 ||
+        !preg_match("/^[1-9][0-9]*$/", $quantities[$i]) ||
+        $quantities[$i] > 100) {
+
+        die("Invalid item information.");
+    }
+
     $total += $costs[$i] * $quantities[$i];
 }
 
@@ -22,6 +33,11 @@ for ($i = 0; $i < count($costs); $i++) {
 
 // Student discount
 if (isset($_POST["student"])) {
+
+    if ($total < 5) {
+        die("Minimum budget is 5 OMR for student discount.");
+    }
+
     $total = $total * 0.80;
     $student = "Yes";
 }
