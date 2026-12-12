@@ -55,32 +55,32 @@
 
 
                 <!-- JavaScript checks the name, email and course code. -->
-                <form id="feedbackForm" onsubmit="return validateFeedback()" onreset="document.getElementById('feedbackSuccess').className='alert alert-success mt-3 d-none'">
+                <form id="feedbackForm" action="process_feedback.php" method="post" onsubmit="return validateFeedback()" onreset="document.getElementById('feedbackSuccess').className='alert alert-success mt-3 d-none'">
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label for="feedbackName" class="form-label">Full name:</label>
-                            <input type="text" id="feedbackName" class="form-control" placeholder="Your full name" required>
+                            <input type="text" id="feedbackName" name="name" class="form-control" placeholder="Your full name" required>
                             <div class="invalid-feedback">Use two words with at least two letters each.</div>
                         </div>
 
 
                         <div class="col-md-6">
                             <label for="feedbackEmail" class="form-label">SQU email:</label>
-                            <input type="email" id="feedbackEmail" class="form-control" placeholder="student@student.squ.edu.om" required>
+                            <input type="email" id="feedbackEmail" name="email" class="form-control" placeholder="student@student.squ.edu.om" required>
                             <div class="invalid-feedback">Enter a valid SQU student email.</div>
                         </div>
 
 
                         <div class="col-md-6">
                             <label for="feedbackCode" class="form-label">Course code:</label>
-                            <input type="text" id="feedbackCode" class="form-control" placeholder="COMP3700" required>
+                            <input type="text" id="feedbackCode" name="code" class="form-control" placeholder="COMP3700" required>
                             <div class="invalid-feedback">Use 3-5 letters followed by 4 numbers.</div>
                         </div>
 
 
                         <div class="col-md-6">
                             <label for="feedbackService" class="form-label">Favorite service:</label>
-                            <select id="feedbackService" class="form-select" required>
+                            <select id="feedbackService" name="service" class="form-select" required>
                                 <option value="">Choose...</option>
                                 <option>GPA Calculator</option>
                                 <option>Schedule</option>
@@ -114,13 +114,13 @@
                         </fieldset>
                         <div class="col-12">
                             <label for="feedbackComments" class="form-label">Comments (at least 10 characters):</label>
-                            <textarea id="feedbackComments" class="form-control" rows="4" minlength="10" required></textarea>
+                            <textarea id="feedbackComments" name="comments" class="form-control" rows="4" minlength="10" required></textarea>
                         </div>
 
 
                         <div class="col-12">
                             <div class="form-check">
-                                <input type="checkbox" class="form-check-input" id="feedbackAgree" required>
+                                <input type="checkbox" class="form-check-input" id="feedbackAgree" name="agree" required>
                                 <label for="feedbackAgree" class="form-check-label">I agree to submit my feedback.</label>
                             </div>
                         </div>
@@ -142,7 +142,7 @@
 
 
 
-    
+
     <footer class="container-fluid bg-secondary text-white text-center py-3 fw-bold">
         Student Hub 2026 - Sultan Qaboos University
     </footer>
