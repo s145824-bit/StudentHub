@@ -4,6 +4,8 @@ include("Event.php");
 
 $events = array();
 
+
+
 // Search for events
 if (isset($_GET["search"])) {
     $search = mysqli_real_escape_string($conn, $_GET["search"]);
@@ -12,14 +14,7 @@ if (isset($_GET["search"])) {
     $sql = "SELECT * FROM events";
 }
 
-
-
 $result = mysqli_query($conn, $sql);
-
-
-
-
-
 
 // Create array of objects
 while ($row = mysqli_fetch_assoc($result)) {
@@ -38,7 +33,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 
 
 
-// Display events in a table
+// Display events
 function displayEvents($events) {
     echo '<table class="table table-striped">';
 
@@ -50,9 +45,6 @@ function displayEvents($events) {
             <th>Location</th>
           </tr>";
 
-
-
-    
     foreach ($events as $event) {
         echo "<tr>";
         echo "<td>" . $event->id . "</td>";
@@ -69,8 +61,11 @@ function displayEvents($events) {
         echo "<p>No events found.</p>";
     }
 }
-
 ?>
+
+
+
+
 
 
 
@@ -86,10 +81,6 @@ function displayEvents($events) {
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
 </head>
 
-
-
-
-    
 <body>
 
     <div class="container-fluid bg-secondary">
@@ -100,16 +91,10 @@ function displayEvents($events) {
         </h1>
     </div>
 
-
-    
     <div class="text-center p-3">
         <a href="index.html">Home</a>
     </div>
 
-
-
-
-    
     <div class="container bg-warning p-4 my-4">
 
         <h2>Upcoming Events</h2>
@@ -128,9 +113,20 @@ function displayEvents($events) {
 
         <hr />
 
+        <a href="add_event.php" class="btn btn-success">
+            Add Event
+        </a>
+
+        <a href="delete_event.php" class="btn btn-danger">
+            Delete Event
+        </a>
+
+        <hr />
+
         <?php displayEvents($events); ?>
 
     </div>
+
 
 
 
