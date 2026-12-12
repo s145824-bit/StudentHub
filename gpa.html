@@ -39,7 +39,7 @@
         <h1 class="text-white text-center fw-bold fs-1">
             GPA Calculator
         </h1>
-        
+
     </div>
 
 
@@ -75,8 +75,8 @@
 
 
 
-        
-        <form id="courseForm" action="https://httpbin.org/get" method="get" onsubmit="return validateCourseForm()" onreset="resetCourseErrors()" novalidate="novalidate">
+
+        <form id="courseForm" action="process_gpa.php" method="post" onsubmit="return validateCourseForm()" onreset="resetCourseErrors()" novalidate="novalidate">
 
 
 
@@ -190,7 +190,7 @@ function validateCourseForm() {
         isValid = false;
     }
 
-    // Submits to httpbin.org only if isValid is true; blocks submission if false
+    // Submit to PHP if all inputs are valid
     return isValid;
 }
 
@@ -203,7 +203,7 @@ function resetCourseErrors() {
 //]]>
 </script>
 
-    
+
 
 </body>
 
