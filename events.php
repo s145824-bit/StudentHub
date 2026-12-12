@@ -1,0 +1,111 @@
+<?php
+include("db.php");
+include("Event.php");
+
+
+
+$events = array();
+
+$sql = "SELECT * FROM events";
+$result = mysqli_query($conn, $sql);
+
+
+
+
+
+while ($row = mysqli_fetch_assoc($result)) {
+    $events[] = new Event(
+        $row["event_id"],
+        $row["event_title"],
+        $row["college"],
+        $row["event_date"],
+        $row["location"]
+    );
+}
+
+
+
+
+
+
+
+function displayEvents($events) {
+    echo '<table class="table table-striped">';
+    echo "<tr>
+            <th>ID</th>
+            <th>Event Name</th>
+            <th>College</th>
+            <th>Date</th>
+            <th>Location</th>
+          </tr>";
+
+
+
+
+  
+    foreach ($events as $event) {
+        echo "<tr>";
+        echo "<td>" . $event->id . "</td>";
+        echo "<td>" . htmlspecialchars($event->getTitle()) . "</td>";
+        echo "<td>" . htmlspecialchars($event->college) . "</td>";
+        echo "<td>" . $event->date . "</td>";
+        echo "<td>" . htmlspecialchars($event->location) . "</td>";
+        echo "</tr>";
+    }
+
+    echo "</table>";
+}
+
+
+
+
+
+
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>University Events</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+</head>
+
+
+
+  
+<body>
+
+    <div class="container-fluid bg-secondary">
+        <img src="images/logo.png" width="120" alt="Student Hub Logo" />
+        <h1 class="text-white text-center fw-bold">
+            University Events
+        </h1>
+    </div>
+
+
+  
+    <div class="text-center p-3">
+        <a href="index.html">Home</a>
+    </div>
+
+
+
+  
+    <div class="container bg-warning p-4 my-4">
+        <h2>Upcoming Events</h2>
+
+        <?php displayEvents($events); ?>
+    </div>
+
+
+
+  
+    <footer class="bg-secondary text-white text-center py-3">
+        Student Hub 2026 - Sultan Qaboos University
+    </footer>
+
+</body>
+</html>
+
+<?php mysqli_close($conn); ?>
